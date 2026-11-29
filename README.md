@@ -70,17 +70,3 @@ docker compose ps
 打开 [KnowPilot 网页](http://localhost:3000) 创建工作区。后端提供 [交互式 API 文档](http://localhost:8000/docs) 和 [健康检查](http://localhost:8000/api/health)。若文档处理失败，可用 `docker compose logs --tail=100 worker` 查看解析或 Ollama 调用错误。
 
 可选的 HNSW 索引可用 `docker compose exec backend python -m scripts.create_vector_index` 创建。脚本会先检查同名索引。上传原件位于 `data/uploads/`，PostgreSQL 使用独立命名卷。停止服务用 `docker compose down`，保留卷供下次启动。[Compose 配置](docker-compose.yml)
-
-## 开发与验证
-
-| 入口 | 内容 |
-| --- | --- |
-| [frontend/src](frontend/src) | React、TypeScript、Vite 实现的对话页和文档页。 |
-| [backend/app/api/routes](backend/app/api/routes) | FastAPI 路由，覆盖工作区、文档、检索、对话、历史记录与记忆。 |
-| [backend/app/graphs](backend/app/graphs) · [backend/app/agents](backend/app/agents) | LangGraph 路由、专职 Agent、删除确认和恢复流程。 |
-| [backend/app/tasks](backend/app/tasks) · [backend/app/services](backend/app/services) | Celery 文档任务、解析、向量检索、引用和持久化。 |
-| [backend/tests](backend/tests) | 记忆作用域和删除目标解析的单元测试。在后端服务就绪后运行 `docker compose exec backend python -m unittest discover -s backend/tests -v`。 |
-
-前端可在 `frontend/` 下执行 `npm ci` 和 `npm run dev`，通过 Vite 代理连接本机 8000 端口的后端。生产构建命令为 `npm run build`。本工作区另有一套已配置的 [Windows 本地启动说明](LOCAL_RUN.md)。
-
-**历史评测。** 2026-10-18 在提交 `d7853fde9293` 上记录了两组固定子集结果。MIRACL 中文检索使用 50 个问题和 2,000 个候选段落，前五条至少命中一条相关段落的问题占 96%，nDCG@10 为 0.807。HotpotQA 问答使用 50 个问题，答案严格匹配 28/50，答案 F1 为 74.78%。这些数字仅描述该版本、语料与评测设置。[评测方法与结果文件说明](evals/README.md)
