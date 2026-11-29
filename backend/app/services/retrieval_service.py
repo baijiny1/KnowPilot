@@ -94,7 +94,7 @@ def convert_vector_results(
     ],
 ) -> List[SearchResult]:
     """
-    将 PGVector 返回结果转换成 NodAgent SearchResult。
+    将 PGVector 返回结果转换成 KnowPilot SearchResult。
     """
 
     results: List[

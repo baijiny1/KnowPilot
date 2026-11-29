@@ -61,7 +61,7 @@ export default function App() {
 
   return <div className="app-shell">
     <aside className="sidebar">
-      <div className="brand"><span className="brand-mark"><Sparkles size={21} strokeWidth={2} /></span><span>NodAgent</span></div>
+      <div className="brand"><span className="brand-mark"><Sparkles size={21} strokeWidth={2} /></span><span>KnowPilot</span></div>
       <button className="sidebar-new-chat" onClick={openNewChat}><Plus size={19} /><span>发起新对话</span></button>
       <nav className="nav-list" aria-label="主导航">
         <button className={page === 'chat' ? 'nav-item active' : 'nav-item'} onClick={() => setPage('chat')}><MessageSquare size={17} /><span>对话</span></button>
@@ -74,7 +74,7 @@ export default function App() {
       <div className="sidebar-bottom">
         <div className="workspace-caption">当前工作区</div>
         <button className="workspace-switch" onClick={() => setSettingsOpen(value => !value)} aria-expanded={settingsOpen}>
-          <span className="workspace-avatar">{workspace?.name?.slice(0, 1).toUpperCase() || 'N'}</span>
+          <span className="workspace-avatar">{workspace?.name?.slice(0, 1).toUpperCase() || 'K'}</span>
           <span className="workspace-copy"><strong>{workspace?.name || (loading ? '加载中…' : '选择工作区')}</strong><small>{workspace ? `工作区 #${workspace.id}` : '开始使用'}</small></span>
           <ChevronDown size={15} />
         </button>
@@ -92,7 +92,7 @@ export default function App() {
       </div>
     </aside>
     <div className="main-area">
-      <header className="topbar"><div className="topbar-title">NodAgent <ChevronDown size={15} /></div><div className="topbar-right"><span className="workspace-pill">{workspace?.name || '未选择工作区'}</span><span className="user-pill" title={`用户：${userId}`}>{userId.slice(0, 1).toUpperCase() || 'U'}</span></div></header>
+      <header className="topbar"><div className="topbar-title">KnowPilot <ChevronDown size={15} /></div><div className="topbar-right"><span className="workspace-pill">{workspace?.name || '未选择工作区'}</span><span className="user-pill" title={`用户：${userId}`}>{userId.slice(0, 1).toUpperCase() || 'U'}</span></div></header>
       {error && <div className="global-error" role="alert">{error}<button onClick={() => setError('')}>关闭</button></div>}
       {loading ? <div className="center-state">正在加载工作区…</div> : !workspaceId ? <div className="center-state"><h2>还没有工作区</h2><p>打开左下角的工作区设置，创建一个工作区即可开始。</p></div> : !userId.trim() ? <div className="center-state">请在工作区设置中填写用户 ID。</div> : <>
         <div style={{ display: page === 'chat' ? 'flex' : 'none', minHeight: 0, flex: 1 }}><ChatPage workspaceId={workspaceId} userId={userId} selectedThreadId={activeThreadId} newChatRequest={newChatRequest} deleteRequest={deleteRequest} onThreadsChange={updateThreads} onThreadChange={updateThread} /></div>

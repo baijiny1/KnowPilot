@@ -7,7 +7,7 @@ from backend.app.core.config import (
 
 
 celery_app = Celery(
-    "nodagent",
+    "knowpilot",
     broker=CELERY_BROKER_URL,
     backend=CELERY_RESULT_BACKEND,
     include=[

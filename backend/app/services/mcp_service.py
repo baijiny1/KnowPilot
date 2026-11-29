@@ -37,7 +37,7 @@ GITHUB_MCP_URL = os.getenv(
 
 def create_external_info_client() -> Client:
     """
-    NodAgent local MCP server.
+    KnowPilot local MCP server.
 
     Development transport:
     stdio.

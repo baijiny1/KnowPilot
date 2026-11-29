@@ -84,7 +84,7 @@ export function DocumentsPage({ workspaceId, onDeleteRequest }: { workspaceId: n
   const completed = documents.filter(doc => doc.processing_status === 'completed').length
   const processing = documents.filter(doc => activeStatuses.includes(doc.processing_status)).length
   return <div className="documents-page">
-    <div className="page-heading"><div><h1>知识库文档</h1><p>上传资料，让 NodAgent 基于你的知识库回答问题。</p></div><button className="button-outline" onClick={() => void refresh()}><RefreshCw size={16} /> 刷新</button></div>
+    <div className="page-heading"><div><h1>知识库文档</h1><p>上传资料，让 KnowPilot 基于你的知识库回答问题。</p></div><button className="button-outline" onClick={() => void refresh()}><RefreshCw size={16} /> 刷新</button></div>
     <div className="document-stats"><div><span>全部文档</span><strong>{documents.length}</strong></div><div><span>可检索</span><strong>{completed}</strong></div><div><span>处理中</span><strong>{processing}</strong></div></div>
     <input ref={fileInput} className="sr-only" type="file" accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown" onChange={event => { const file = event.target.files?.[0]; if (file) void upload(file) }} />
     <div className={`upload-zone ${dragging ? 'dragging' : ''}`} onDragOver={event => { event.preventDefault(); setDragging(true) }} onDragLeave={() => setDragging(false)} onDrop={event => { event.preventDefault(); setDragging(false); const file = event.dataTransfer.files[0]; if (file) void upload(file) }}>

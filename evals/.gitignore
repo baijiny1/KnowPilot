@@ -1,0 +1,6 @@
+.venv/
+cache/
+tmp/
+runtime-home/
+data/
+results/

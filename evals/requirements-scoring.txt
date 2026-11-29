@@ -1,0 +1,6 @@
+ragas==0.4.3
+ir_measures==0.4.3
+langchain-community==0.3.31
+langchain-openai==1.6.7
+instructor==1.17.0
+openai==2.54.0

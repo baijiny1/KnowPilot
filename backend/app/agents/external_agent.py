@@ -21,7 +21,7 @@ from backend.app.services.mcp_service import (
 
 
 EXTERNAL_AGENT_SYSTEM_PROMPT = """
-你是 NodAgent 的 External Tool Agent。
+你是 KnowPilot 的 External Tool Agent。
 
 你的职责是处理需要访问外部系统
 或实时外部数据的问题。

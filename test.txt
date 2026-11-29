@@ -1,1 +1,1 @@
-NodAgent is an AI knowledge base system. It uses FastAPI for backend development. LangChain is used for document processing. LangGraph will be used to build AI agents. PostgreSQL is used to store application data.
+KnowPilot is an AI knowledge base system. It uses FastAPI for the backend, LangChain for document processing, LangGraph to coordinate agents, and PostgreSQL to store application data.

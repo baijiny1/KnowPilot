@@ -15,7 +15,7 @@ export function MessageBubble({ message }: { message: ChatMessage }) {
   const assistant = message.role === 'assistant'
   return <article className={`message-row ${assistant ? 'assistant-row' : 'user-row'}`}>
     <div className={`message-avatar ${assistant ? 'ai-avatar' : 'human-avatar'}`}>{assistant ? <Sparkles size={19} /> : <User size={16} />}</div>
-    <div className="message-body"><div className="message-author">{assistant ? 'NodAgent' : '你'}</div>
+    <div className="message-body"><div className="message-author">{assistant ? 'KnowPilot' : '你'}</div>
       {message.content ? <div className="message-content markdown"><ReactMarkdown remarkPlugins={[remarkGfm]}>{message.content}</ReactMarkdown></div> : message.pending && !message.interrupt ? <div className="typing"><span /><span /><span /></div> : null}
       {message.error && <div className="message-error" role="alert">{message.error}</div>}
       {message.pending && message.content && !message.interrupt && <span className="stream-cursor" aria-label="正在生成" />}

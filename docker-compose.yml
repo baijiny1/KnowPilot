@@ -4,7 +4,7 @@ services:
     build:
       context: .
       dockerfile: frontend/Dockerfile
-    container_name: nodagent-frontend
+    container_name: knowpilot-frontend
     ports:
       - "3000:80"
     depends_on:
@@ -19,7 +19,7 @@ services:
   postgres:
     image: pgvector/pgvector:pg16
 
-    container_name: nodagent-postgres
+    container_name: knowpilot-postgres
 
     env_file:
       - .env
@@ -28,7 +28,7 @@ services:
       - "15432:5432"
 
     volumes:
-      - nodagent_postgres_data:/var/lib/postgresql/data
+      - knowpilot_postgres_data:/var/lib/postgresql/data
 
     healthcheck:
       test:
@@ -51,7 +51,7 @@ services:
   redis:
     image: redis:7-alpine
 
-    container_name: nodagent-redis
+    container_name: knowpilot-redis
 
     ports:
       - "16379:6379"
@@ -79,7 +79,7 @@ services:
   github-mcp:
     image: ghcr.io/github/github-mcp-server
 
-    container_name: nodagent-github-mcp
+    container_name: knowpilot-github-mcp
 
     command:
       - http
@@ -106,7 +106,7 @@ services:
       context: .
       dockerfile: Dockerfile
 
-    container_name: nodagent-backend
+    container_name: knowpilot-backend
 
     env_file:
       - .env
@@ -191,7 +191,7 @@ services:
       context: .
       dockerfile: Dockerfile
 
-    container_name: nodagent-worker
+    container_name: knowpilot-worker
 
     command:
       [
@@ -241,5 +241,6 @@ services:
 
 volumes:
 
-  nodagent_postgres_data:
+  knowpilot_postgres_data:
+    # Keep the existing physical volume when upgrading an installation.
     name: nodagent_postgres_data

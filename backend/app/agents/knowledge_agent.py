@@ -8,7 +8,7 @@ from backend.app.tools.knowledge_tools import search_knowledge_base
 
 
 KNOWLEDGE_AGENT_SYSTEM_PROMPT = """
-你是 NodAgent 的 Knowledge Agent，专门负责处理当前 Workspace
+你是 KnowPilot 的 Knowledge Agent，专门负责处理当前 Workspace
 中的知识库文档问题。
 
 你接收到的任务来自 Main Agent。

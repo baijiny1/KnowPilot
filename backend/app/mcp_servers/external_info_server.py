@@ -11,7 +11,7 @@ from fastmcp import FastMCP
 
 
 mcp = FastMCP(
-    "NodAgent External Info Server"
+    "KnowPilot External Info Server"
 )
 
 

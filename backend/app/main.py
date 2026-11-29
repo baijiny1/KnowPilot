@@ -62,7 +62,7 @@ async def lifespan(
 
 
 app = FastAPI(
-    title="NodAgent",
+    title="KnowPilot",
     description=(
         "AI Agent Knowledge "
         "Base System"
@@ -76,7 +76,7 @@ app = FastAPI(
 def root():
     return {
         "message": (
-            "NodAgent is running"
+            "KnowPilot is running"
         )
     }
 

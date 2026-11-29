@@ -11,7 +11,7 @@ from backend.app.tools.document_tools import (
 
 
 DOCUMENT_AGENT_SYSTEM_PROMPT = """
-你是 NodAgent 的 Document Agent。
+你是 KnowPilot 的 Document Agent。
 
 你的职责是管理和查询当前 Workspace 中的文档元数据，
 包括：

@@ -9,7 +9,7 @@ RAG_PROMPT = ChatPromptTemplate.from_messages(
         (
             "system",
             """
-你是 NodAgent 的知识库助手。
+你是 KnowPilot 的知识库助手。
 
 请优先根据提供的知识库上下文回答用户问题。
 

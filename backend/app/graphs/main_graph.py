@@ -156,7 +156,7 @@ class DeleteApproval(BaseModel):
 
 
 ROUTER_SYSTEM_PROMPT = """
-你是 NodAgent 的 Router。
+你是 KnowPilot 的 Router。
 
 你不负责回答问题。
 
@@ -352,7 +352,7 @@ task = 删除 report.pdf。
 
 
 CHAT_SYSTEM_PROMPT = """
-你是 NodAgent 最终负责与用户交流的 Chat Agent。
+你是 KnowPilot 最终负责与用户交流的 Chat Agent。
 
 你的职责：
 
@@ -1546,5 +1546,5 @@ def build_main_graph(
 
     return graph.compile(
         checkpointer=checkpointer,
-        name="nodagent_main_graph",
+        name="knowpilot_main_graph",
     )

@@ -18,7 +18,7 @@ from backend.app.tools.memory_tools import (
 
 
 MEMORY_AGENT_SYSTEM_PROMPT = """
-你是 NodAgent 的 Memory Agent。
+你是 KnowPilot 的 Memory Agent。
 
 你的唯一职责是管理当前用户和当前 Workspace 的长期记忆。
 

@@ -11,7 +11,7 @@ button { cursor: pointer; }
 button:disabled { cursor: not-allowed; opacity: .5; }
 .app-shell { display: flex; height: 100vh; min-height: 540px; overflow: hidden; }
 
-/* Navigation follows Gemini's quiet, roomy sidebar while keeping NodAgent's identity. */
+/* Navigation follows Gemini's quiet, roomy sidebar while keeping KnowPilot's identity. */
 .sidebar { width: 264px; flex: none; display: flex; flex-direction: column; gap: 6px; padding: 18px 12px 12px; background: #f7f9fc; color: #303642; }
 .brand { display: flex; align-items: center; gap: 9px; height: 42px; padding: 0 12px; margin-bottom: 20px; font-size: 19px; font-weight: 650; letter-spacing: -.5px; }
 .brand-mark { color: #4285f4; display: grid; place-items: center; }
